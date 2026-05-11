@@ -1,0 +1,507 @@
+// src/pages/Home.tsx
+import { useState } from "react";
+import { PageLoader, Navbar, Footer, Toast } from "../components/shared";
+import "../styles/globals.css";
+
+/* ── Animated floating orbs ── */
+function Orbs() {
+  return (
+    <div style={{ position: "fixed", inset: 0, pointerEvents: "none", zIndex: 1, overflow: "hidden" }}>
+      {[
+        { w: 400, h: 400, top: "5%", left: "70%", color: "rgba(110,231,179,0.06)", delay: "0s", dur: "18s" },
+        { w: 300, h: 300, top: "55%", left: "5%", color: "rgba(59,130,246,0.07)", delay: "-6s", dur: "22s" },
+        { w: 200, h: 200, top: "35%", left: "45%", color: "rgba(110,231,179,0.04)", delay: "-12s", dur: "14s" },
+      ].map((o, i) => (
+        <div key={i} style={{
+          position: "absolute", width: o.w, height: o.h,
+          top: o.top, left: o.left,
+          background: `radial-gradient(circle, ${o.color}, transparent 70%)`,
+          borderRadius: "50%",
+          animation: `float ${o.dur} ease-in-out infinite`,
+          animationDelay: o.delay,
+        }} />
+      ))}
+    </div>
+  );
+}
+
+/* ── Feature card ── */
+function FeatureCard({ icon, title, desc, delay }: { icon: string; title: string; desc: string; delay: string }) {
+  const [hovered, setHovered] = useState(false);
+  return (
+    <div
+      onMouseEnter={() => setHovered(true)}
+      onMouseLeave={() => setHovered(false)}
+      style={{
+        background: "rgba(13,16,24,0.7)", backdropFilter: "blur(14px)",
+        border: `1px solid ${hovered ? "rgba(110,231,179,0.5)" : "rgba(110,231,179,0.14)"}`,
+        borderRadius: "1.8rem", padding: "2rem",
+        transform: hovered ? "translateY(-8px)" : "translateY(0)",
+        boxShadow: hovered ? "0 24px 48px rgba(0,0,0,0.45)" : "none",
+        transition: "all 0.4s cubic-bezier(0.2,0.9,0.4,1.1)",
+        animation: `fadeUp 0.8s ease-out ${delay} both`,
+      }}>
+      <div style={{
+        width: 52, height: 52, borderRadius: "1rem", marginBottom: "1.2rem",
+        background: "linear-gradient(135deg, rgba(110,231,179,0.15), rgba(59,130,246,0.1))",
+        border: "1px solid rgba(110,231,179,0.2)",
+        display: "flex", alignItems: "center", justifyContent: "center",
+        fontSize: "1.5rem", color: "#6EE7B3",
+        transition: "all 0.3s",
+        transform: hovered ? "scale(1.1)" : "scale(1)",
+      }}>
+        <i className={icon} />
+      </div>
+      <h3 style={{ fontSize: "1.15rem", fontWeight: 700, marginBottom: "0.6rem", color: "#F0F3FA" }}>{title}</h3>
+      <p style={{ color: "#8896B3", fontSize: "0.9rem", lineHeight: 1.65 }}>{desc}</p>
+    </div>
+  );
+}
+
+/* ── Stat pill ── */
+function StatPill({ value, label }: { value: string; label: string }) {
+  return (
+    <div style={{ textAlign: "center", padding: "0 1rem" }}>
+      <div style={{
+        fontSize: "2rem", fontWeight: 800,
+        background: "linear-gradient(135deg, #6EE7B3, #3B82F6)",
+        WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent",
+      }}>{value}</div>
+      <div style={{ color: "#8896B3", fontSize: "0.82rem", marginTop: 2 }}>{label}</div>
+    </div>
+  );
+}
+
+export default function Home() {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState<{ msg: string; type: "success" | "error" | "info" } | null>(null);
+
+
+  const handleNotify = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email || !email.includes("@")) {
+      setToast({ msg: "Veuillez entrer une adresse email valide.", type: "error" });
+      return;
+    }
+    setLoading(true);
+    // Redirect to mailto for contact — no backend
+    setTimeout(() => {
+      setLoading(false);
+      window.location.href = `mailto:info@quevvy.com?subject=Waitlist Quevvy&body=Je souhaite être notifié du lancement de Quevvy.%0A%0AEmail: ${encodeURIComponent(email)}`;
+      setToast({ msg: "Merci ! Vous allez être notifié au lancement ✨", type: "success" });
+      setEmail("");
+    }, 600);
+  };
+
+  const features = [
+    { icon: "fas fa-qrcode", title: "QR Codes Anti-fraude", desc: "Invitations sécurisées avec cryptage AES-256 et validation en temps réel. Zéro fraude, zéro doublon.", delay: "0.1s" },
+    { icon: "fas fa-calendar-check", title: "50 Gratuites Toujours", desc: "Créez vos premiers événements sans frais. Tarifs dégressifs ensuite, adaptés à tous les budgets.", delay: "0.2s" },
+    { icon: "fas fa-chart-line", title: "Analytics Complets", desc: "Suivez ouvertures, arrivées et taux de participation en temps réel depuis votre tableau de bord.", delay: "0.3s" },
+    { icon: "fas fa-globe-africa", title: "Afrique & Monde", desc: "Multilingue, multi-devises, conçu pour l'Afrique et déployé mondiallement. Votre événement, partout.", delay: "0.4s" },
+    { icon: "fas fa-ticket-alt", title: "Ticketing Intégré", desc: "Vendez des billets, gérez les capacités, envoyez des rappels automatiques. Tout en un.", delay: "0.5s" },
+    { icon: "fas fa-leaf", title: "Éco-Responsable", desc: "Zéro papier, zéro déchet. Chaque invitation numérique est un geste pour la planète.", delay: "0.6s" },
+    { icon: "fas fa-hotel", title: "Gestion Hôtels/Resto", desc: "Réservez chambres, gérez disponibilités et paiements. Intégration OTA en temps réel pour tous vos événements.", delay: "0.7s" },
+    { icon: "fas fa-envelope", title: "Réservations enligne", desc: "Réservations des billets sur des événements publics, réservations sur des hôtels et autres...", delay: "0.8s" },
+  ];
+
+
+
+  return (
+    <>
+      <PageLoader />
+      <Orbs />
+      {toast && <Toast message={toast.msg} type={toast.type} onClose={() => setToast(null)} />}
+
+      <div className="container">
+        <Navbar showLinks />
+
+        {/* ── HERO ── */}
+        <section style={{ display: "flex", flexDirection: "column", gap: "1.5rem", margin: "1rem 0 5rem", maxWidth: 720 }}>
+          <div style={{ animation: "fadeUp 0.6s ease-out both" }}>
+            <span className="badge" style={{ marginBottom: "0.5rem" }}>
+              <span style={{
+                display: "inline-block", width: 8, height: 8, borderRadius: "50%",
+                background: "#6EE7B3", marginRight: 4,
+                animation: "pulse-glow 2s ease-in-out infinite",
+              }} />
+              🚀 Coming Soon — Lancement imminent
+            </span>
+          </div>
+
+          <h1 style={{
+            fontSize: "clamp(2.6rem, 7vw, 4.8rem)", fontWeight: 800,
+            lineHeight: 1.18, letterSpacing: "-0.025em",
+            animation: "fadeUp 0.7s ease-out 0.1s both",
+          }}>
+            Ça Viens Bientôt<br />
+            <span className="gradient-text">Quevvy</span><br />
+            SaaS Platform.
+          </h1>
+
+          <p style={{
+            fontSize: "1.2rem", color: "#C9D6FF", maxWidth: 560, lineHeight: 1.7,
+            animation: "fadeUp 0.7s ease-out 0.2s both",
+          }}>
+            <strong>Quevvy</strong>, une plateforme SaaS de ticketing, révolutionne la gestion d'événements avec des invitations sécurisées, réservations des billets aux événement et hôtels{" "}
+            <strong style={{ color: "#6EE7B3" }}>Préparez-vous.</strong>
+          </p>
+
+          {/* Notify form */}
+          <form onSubmit={handleNotify} style={{
+            display: "flex", flexWrap: "wrap", gap: "0.75rem", marginTop: "0.5rem",
+            animation: "fadeUp 0.7s ease-out 0.4s both",
+          }}>
+            <input
+              type="email"
+              value={email}
+              onChange={e => setEmail(e.target.value)}
+              placeholder="votre@email.com"
+              style={{
+                flex: "1 1 240px", padding: "0.95rem 1.4rem", borderRadius: 60,
+                background: "rgba(16,20,32,0.9)", color: "#F0F3FA",
+                border: "1.5px solid rgba(110,231,179,0.35)", fontSize: "0.97rem",
+                outline: "none", transition: "all 0.25s",
+              }}
+              onFocus={e => { e.target.style.borderColor = "#6EE7B3"; e.target.style.boxShadow = "0 0 0 3px rgba(110,231,179,0.18)"; }}
+              onBlur={e => { e.target.style.borderColor = "rgba(110,231,179,0.35)"; e.target.style.boxShadow = "none"; }}
+            />
+            <button type="submit" className="btn-primary" disabled={loading} style={{ height: "auto" }}>
+              {loading
+                ? <><i className="fas fa-spinner fa-spin" /> Envoi...</>
+                : <><i className="fas fa-bell" /> Me notifier</>}
+            </button>
+          </form>
+        </section>
+
+        {/* ── FIRST PRODUCT ── */}
+        <section style={{
+          background: "linear-gradient(135deg, rgba(59,130,246,0.08), rgba(110,231,179,0.08))",
+          border: "1px solid rgba(110,231,179,0.16)",
+          borderRadius: "2rem",
+          padding: "2.5rem",
+          marginBottom: "5rem",
+          animation: "fadeUp 0.8s ease-out 0.35s both",
+        }}>
+          <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))", gap: "2rem", alignItems: "center" }}>
+            <div>
+              <div style={{ display: "flex", alignItems: "center", gap: "0.9rem", marginBottom: "1.2rem", flexWrap: "wrap" }}>
+                <div style={{
+                  width: 60, height: 60, borderRadius: "1rem",
+                  background: "rgba(255,255,255,0.05)",
+                  border: "1px solid rgba(110,231,179,0.16)",
+                  display: "flex", alignItems: "center", justifyContent: "center",
+                  overflow: "hidden",
+                }}>
+                  <img
+                    src="/sitex/sitex.icon.png"
+                    alt="Icône SiteX Quevvy"
+                    style={{ width: "100%", height: "100%", objectFit: "cover" }}
+                  />
+                </div>
+                <img
+                  src="/sitex/sitex.logo.png"
+                  alt="Logo SiteX Quevvy"
+                  style={{ height: 38, width: "auto", maxWidth: "100%" }}
+                />
+              </div>
+              <span className="badge" style={{ marginBottom: "1rem" }}>
+                <i className="fas fa-rocket" /> Premier produit SiteX Quevvy
+              </span>
+              <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.6rem)", fontWeight: 800, lineHeight: 1.2, marginBottom: "1rem" }}>
+                <span className="gradient-text">SiteX Quevvy</span>, lancé fin mars
+              </h2>
+              <p style={{ color: "#C9D6FF", lineHeight: 1.75, fontSize: "1rem", maxWidth: 620 }}>
+                Le tout premier produit de SiteX est déjà lancé : une plateforme de création des sites web, gratuite, illimitée, no-code, et conçue pour permettre de créer un site en quelques minutes.
+              </p>
+              <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
+                <a
+                  href="https://sitex.quevvy.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-primary"
+                >
+                  <i className="fas fa-arrow-up-right-from-square" /> Visiter SiteX
+                </a>
+              </div>
+            </div>
+
+            <div style={{
+              background: "rgba(13,16,24,0.72)",
+              backdropFilter: "blur(14px)",
+              border: "1px solid rgba(110,231,179,0.14)",
+              borderRadius: "1.6rem",
+              padding: "1.6rem",
+            }}>
+              {[
+                { icon: "fas fa-globe", label: "Site web", value: "sitex.quevvy.com", href: "https://sitex.quevvy.com" },
+                { icon: "fas fa-envelope", label: "Email", value: "sitex@quevvy.com", href: "mailto:sitex@quevvy.com" },
+                { icon: "fas fa-wand-magic-sparkles", label: "Modèle", value: "No-code en quelques minutes" },
+                { icon: "fas fa-infinity", label: "Offre", value: "Gratuit et illimité" },
+              ].map((item) => (
+                <div key={item.label} style={{ display: "flex", gap: 12, alignItems: "center", marginBottom: "1rem" }}>
+                  <div style={{
+                    width: 40, height: 40, borderRadius: "0.9rem", flexShrink: 0,
+                    background: "rgba(110,231,179,0.1)",
+                    border: "1px solid rgba(110,231,179,0.2)",
+                    display: "flex", alignItems: "center", justifyContent: "center",
+                    color: "#6EE7B3",
+                  }}>
+                    <i className={item.icon} />
+                  </div>
+                  <div>
+                    <p style={{ fontSize: "0.76rem", color: "#8896B3", marginBottom: 2 }}>{item.label}</p>
+                    {item.href ? (
+                      <a href={item.href} target={item.href.startsWith("http") ? "_blank" : undefined} rel={item.href.startsWith("http") ? "noopener noreferrer" : undefined} style={{ color: "#F0F3FA", fontSize: "0.95rem", textDecoration: "none" }}>
+                        {item.value}
+                      </a>
+                    ) : (
+                      <p style={{ color: "#F0F3FA", fontSize: "0.95rem" }}>{item.value}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* ── STATS BAR ── */}
+        <div style={{
+          display: "flex", justifyContent: "center", gap: "2rem", flexWrap: "wrap",
+          background: "rgba(13,16,24,0.65)", backdropFilter: "blur(14px)",
+          border: "1px solid rgba(110,231,179,0.12)", borderRadius: "2rem",
+          padding: "1.8rem 2.5rem", marginBottom: "5rem",
+          animation: "fadeUp 0.8s ease-out 0.5s both",
+        }}>
+          {[
+            { value: "20+", label: "Invitations gratuites" },
+            { value: "AES-256", label: "Cryptage bancaire" },
+            { value: "∞", label: "Événements gérés" },
+            { value: "0", label: "Déchet papier" },
+          ].map(s => (
+            <StatPill key={s.label} {...s} />
+          ))}
+        </div>
+
+        {/* ── FEATURES ── */}
+        <section style={{ marginBottom: "5rem" }}>
+          <div style={{ textAlign: "center", marginBottom: "3rem" }}>
+            <span className="badge" style={{ marginBottom: "1rem" }}>
+              <i className="fas fa-sparkles" /> Fonctionnalités — Coming Soon
+            </span>
+            <h2 style={{
+              fontSize: "clamp(1.8rem, 5vw, 3rem)", fontWeight: 800,
+              letterSpacing: "-0.02em", lineHeight: 1.2,
+            }}>
+              Tout ce dont vous avez<br />
+              <span className="gradient-text">besoin pour votre événement + hébergements & restauration</span>
+            </h2>
+            <p style={{ color: "#8896B3", marginTop: "1rem", fontSize: "1rem", maxWidth: 540, margin: "1rem auto 0" }}>
+              Une plateforme complète pensée pour l'Afrique et le monde. Bientôt disponible.
+            </p>
+          </div>
+          <div style={{
+            display: "grid",
+            gridTemplateColumns: "repeat(auto-fit, minmax(280px, 1fr))",
+            gap: "1.5rem",
+          }}>
+            {features.map(f => <FeatureCard key={f.title} {...f} />)}
+          </div>
+        </section>
+
+        {/* ── SUPPORT STRIP ── */}
+        <section style={{
+          background: "linear-gradient(135deg, rgba(110,231,179,0.07), rgba(59,130,246,0.07))",
+          border: "1px solid rgba(110,231,179,0.2)", borderRadius: "2rem",
+          padding: "3rem 2.5rem", marginBottom: "5rem", textAlign: "center",
+          animation: "fadeUp 0.8s ease-out 0.2s both",
+        }}>
+          <span className="badge" style={{ marginBottom: "1.2rem" }}>
+            <i className="fas fa-heart" style={{ color: "#ef4444" }} /> Soutenir le projet
+          </span>
+          <h2 style={{ fontSize: "clamp(1.6rem, 4vw, 2.5rem)", fontWeight: 800, marginBottom: "1rem" }}>
+            Croyez en l'avenir numérique<br />
+            <span className="gradient-text">de l'Afrique</span>
+          </h2>
+          <p style={{ color: "#C9D6FF", maxWidth: 560, margin: "0 auto 2rem", lineHeight: 1.7 }}>
+            Quevvy est en phase de lancement. Vos dons nous aident à construire une infrastructure robuste et sécurisée pour des millions d'événements à venir.
+          </p>
+          <div style={{ display: "flex", gap: "1rem", justifyContent: "center", flexWrap: "wrap" }}>
+            <a href="/donate" className="btn-primary">
+              <i className="fas fa-heart" /> Faire un don
+            </a>
+            <a href="/donors" className="btn-secondary">
+              <i className="fas fa-users" /> Voir les donateurs
+            </a>
+            <a href="https://partner.quevvy.com" target="_blank" rel="noopener noreferrer" className="btn-secondary">
+              <i className="fas fa-handshake" /> Devenir partenaire
+            </a>
+          </div>
+        </section>
+
+        {/* ── CONTACT FORM ── */}
+        <ContactSection />
+
+        <Footer />
+
+        <p style={{ textAlign: "center", marginTop: "2rem", fontSize: "0.78rem", color: "#4B5563" }}>
+          Quevvy <strong>v^1.0.0 LTS</strong> — L'avenir des invitations est numérique &amp; sécurisé<br />
+          © 2026 Quevvy by Quevvy Company
+        </p>
+      </div>
+    </>
+  );
+}
+
+/* ── Contact Section ── */
+function ContactSection() {
+  const [form, setForm] = useState({ name: "", email: "", subject: "", message: "" });
+  const [loading, setLoading] = useState(false);
+  const [toast, setToast] = useState<{ msg: string; type: "success" | "error" } | null>(null);
+
+  const handleSubmit = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!form.name || !form.email || !form.subject || !form.message) {
+      setToast({ msg: "Veuillez remplir tous les champs obligatoires.", type: "error" });
+      return;
+    }
+    if (!form.email.includes("@")) {
+      setToast({ msg: "Adresse email invalide.", type: "error" });
+      return;
+    }
+    setLoading(true);
+    setTimeout(() => {
+      setLoading(false);
+      const body = encodeURIComponent(
+        `Nom: ${form.name}\nEmail: ${form.email}\nSujet: ${form.subject}\n\nMessage:\n${form.message}`
+      );
+      window.location.href = `mailto:info@quevvy.com?subject=${encodeURIComponent(`[Quevvy] ${form.subject}`)}&body=${body}`;
+      setToast({ msg: "Votre client email va s'ouvrir. Envoyez le message pour nous contacter !", type: "success" });
+    }, 400);
+  };
+
+  const inputStyle: React.CSSProperties = {
+    width: "100%", padding: "1rem 1.3rem",
+    background: "rgba(16,20,32,0.9)",
+    border: "1.5px solid rgba(110,231,179,0.25)", borderRadius: "1.2rem",
+    color: "#F0F3FA", fontSize: "0.97rem", fontFamily: "var(--font-body)",
+    outline: "none", transition: "all 0.25s",
+  };
+
+  return (
+    <section style={{ marginBottom: "5rem" }}>
+      {toast && <Toast message={toast.msg} type={toast.type} onClose={() => setToast(null)} />}
+      <div style={{ textAlign: "center", marginBottom: "2.5rem" }}>
+        <span className="badge" style={{ marginBottom: "1rem" }}>
+          <i className="fas fa-envelope" /> Contact
+        </span>
+        <h2 style={{ fontSize: "clamp(1.8rem, 5vw, 2.8rem)", fontWeight: 800 }}>
+          Parlons à propos de <span className="gradient-text">Quevvy</span>
+        </h2>
+        <p style={{ color: "#8896B3", marginTop: "0.8rem" }}>Réponse sous 24h · WhatsApp disponible 24/7</p>
+      </div>
+
+      <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(300px, 1fr))", gap: "2rem" }}>
+        {/* Info */}
+        <div style={{
+          background: "rgba(13,16,24,0.7)", backdropFilter: "blur(14px)",
+          border: "1px solid rgba(110,231,179,0.14)", borderRadius: "2rem", padding: "2rem",
+        }}>
+          <h3 style={{ fontSize: "1.3rem", fontWeight: 700, marginBottom: "1.5rem", color: "#6EE7B3" }}>
+            <i className="fas fa-info-circle" style={{ marginRight: 8 }} />Informations
+          </h3>
+          {[
+            { icon: "fas fa-envelope", label: "E-mail", value: "info@quevvy.com", href: "mailto:info@quevvy.com" },
+            { icon: "fas fa-envelope", label: "Gmail", value: "quevvy.platform@gmail.com", href: "mailto:info@quevvy.com" },
+            { icon: "fab fa-whatsapp", label: "WhatsApp DRC", value: "+243 978 089 552", href: "https://wa.me/243978089552" },
+            { icon: "fab fa-whatsapp", label: "WhatsApp RWA", value: "+250 792 871 952", href: "https://wa.me/250792871952" },
+          ].map(c => (
+            <a key={c.label} href={c.href} style={{ display: "flex", gap: 12, marginBottom: "1.2rem", textDecoration: "none" }}>
+              <div style={{
+                width: 38, height: 38, borderRadius: "0.8rem", flexShrink: 0,
+                background: "rgba(110,231,179,0.1)", border: "1px solid rgba(110,231,179,0.2)",
+                display: "flex", alignItems: "center", justifyContent: "center",
+                color: "#6EE7B3",
+              }}>
+                <i className={c.icon} />
+              </div>
+              <div>
+                <p style={{ fontSize: "0.75rem", color: "#8896B3", marginBottom: 1 }}>{c.label}</p>
+                <p style={{ color: "#F0F3FA", fontSize: "0.92rem" }}>{c.value}</p>
+              </div>
+            </a>
+          ))}
+          <div style={{
+            marginTop: "1.5rem", padding: "1.2rem", borderRadius: "1.2rem",
+            background: "rgba(110,231,179,0.06)", border: "1px solid rgba(110,231,179,0.15)",
+          }}>
+            <p style={{ color: "#C9D6FF", fontSize: "0.88rem", lineHeight: 1.6 }}>
+              <i className="fas fa-user-tie" style={{ color: "#6EE7B3", marginRight: 6 }} />
+              Fondateur: <strong style={{ color: "#F0F3FA" }}>Equipe Quevvy Platform</strong>
+            </p>
+          </div>
+        </div>
+
+        {/* Form */}
+        <form onSubmit={handleSubmit} style={{
+          background: "rgba(13,16,24,0.7)", backdropFilter: "blur(14px)",
+          border: "1px solid rgba(110,231,179,0.14)", borderRadius: "2rem", padding: "2rem",
+          display: "flex", flexDirection: "column", gap: "1rem",
+        }}>
+          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "1rem" }}>
+            <div>
+              <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#C9D6FF" }}>
+                <i className="fas fa-user" style={{ color: "#6EE7B3", marginRight: 5 }} />Nom *
+              </label>
+              <input style={inputStyle} type="text" placeholder="Votre nom" value={form.name}
+                onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
+                onFocus={e => { e.target.style.borderColor = "#6EE7B3"; }}
+                onBlur={e => { e.target.style.borderColor = "rgba(110,231,179,0.25)"; }} />
+            </div>
+            <div>
+              <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#C9D6FF" }}>
+                <i className="fas fa-envelope" style={{ color: "#6EE7B3", marginRight: 5 }} />Email *
+              </label>
+              <input style={inputStyle} type="email" placeholder="vous@email.com" value={form.email}
+                onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
+                onFocus={e => { e.target.style.borderColor = "#6EE7B3"; }}
+                onBlur={e => { e.target.style.borderColor = "rgba(110,231,179,0.25)"; }} />
+            </div>
+          </div>
+          <div>
+            <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#C9D6FF" }}>
+              <i className="fas fa-tag" style={{ color: "#6EE7B3", marginRight: 5 }} />Sujet *
+            </label>
+            <select style={{ ...inputStyle, appearance: "none", cursor: "pointer" }} value={form.subject}
+              onChange={e => setForm(f => ({ ...f, subject: e.target.value }))}>
+              <option value="">Choisissez un sujet</option>
+              <option value="Partenariat / Collaboration">Partenariat / Collaboration</option>
+              <option value="Don / Soutien">Don / Soutien</option>
+              <option value="Demande de fonctionnalité">Demande de fonctionnalité</option>
+              <option value="Support technique">Support technique</option>
+              <option value="Autre">Autre</option>
+            </select>
+          </div>
+          <div>
+            <label style={{ display: "block", marginBottom: "0.5rem", fontSize: "0.85rem", fontWeight: 600, color: "#C9D6FF" }}>
+              <i className="fas fa-comment" style={{ color: "#6EE7B3", marginRight: 5 }} />Message *
+            </label>
+            <textarea style={{ ...inputStyle, minHeight: 130, resize: "vertical" }} placeholder="Dites-nous en plus sur votre projet..."
+              value={form.message} onChange={e => setForm(f => ({ ...f, message: e.target.value }))}
+              onFocus={e => { e.target.style.borderColor = "#6EE7B3"; }}
+              onBlur={e => { e.target.style.borderColor = "rgba(110,231,179,0.25)"; }} />
+          </div>
+          <button type="submit" className="btn-primary" disabled={loading} style={{ width: "100%", justifyContent: "center", padding: "1.1rem 2rem" }}>
+            {loading
+              ? <><i className="fas fa-spinner fa-spin" /> Ouverture email...</>
+              : <><i className="fas fa-paper-plane" /> Envoyer le message</>}
+          </button>
+          <p style={{ color: "#4B5563", fontSize: "0.78rem", textAlign: "center" }}>
+            <i className="fas fa-info-circle" style={{ marginRight: 5 }} />
+            Votre client email s'ouvrira pour envoyer le message à l'Entreprise Quevvy.
+          </p>
+        </form>
+      </div>
+    </section>
+  );
+}

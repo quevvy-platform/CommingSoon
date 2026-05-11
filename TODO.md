@@ -1,0 +1,1 @@
+# Google Translate Banner Hider Task\n\n## Steps:\n\n- [x] Create TODO.md with task steps\n- [ ] Edit src/styles/globals.css to add hiding styles\n- [ ] Verify styles (optional: test with widget)\n- [ ] Mark complete and attempt_completion\n
