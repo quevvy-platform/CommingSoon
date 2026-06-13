@@ -134,16 +134,15 @@ export default function Home() {
             lineHeight: 1.18, letterSpacing: "-0.025em",
             animation: "fadeUp 0.7s ease-out 0.1s both",
           }}>
-            Ça Viens Bientôt<br />
-            <span className="gradient-text">Quevvy</span><br />
-            SaaS Platform.
+            <span className="gradient-text">QuevvyTickets</span><br />
+            Ça Viens Bientôt.
           </h1>
 
           <p style={{
             fontSize: "1.2rem", color: "#C9D6FF", maxWidth: 560, lineHeight: 1.7,
             animation: "fadeUp 0.7s ease-out 0.2s both",
           }}>
-            <strong>Quevvy</strong>, une plateforme SaaS de ticketing, révolutionne la gestion d'événements avec des invitations sécurisées, réservations des billets aux événement et hôtels{" "}
+            <strong>Quevvy</strong>, Une plateforme SaaS qui permet aux particuliers, aux entreprises et aux organisations de créer des sites web, concevoir des expériences numériques et développer des applications plus rapidement grâce à des outils alimentés par l'intelligence artificielle et aux technologies web modernes{" "}
             <strong style={{ color: "#6EE7B3" }}>Préparez-vous.</strong>
           </p>
 
@@ -194,34 +193,34 @@ export default function Home() {
                   overflow: "hidden",
                 }}>
                   <img
-                    src="/sitex/sitex.icon.png"
-                    alt="Icône SiteX Quevvy"
+                    src="/img/quevvy.icon.png"
+                    alt="Icône Quevvy"
                     style={{ width: "100%", height: "100%", objectFit: "cover" }}
                   />
                 </div>
                 <img
-                  src="/sitex/sitex.logo.png"
-                  alt="Logo SiteX Quevvy"
+                  src="/img/quevvy_logo_transparent.png"
+                  alt="Logo Quevvy"
                   style={{ height: 38, width: "auto", maxWidth: "100%" }}
                 />
               </div>
               <span className="badge" style={{ marginBottom: "1rem" }}>
-                <i className="fas fa-rocket" /> Premier produit SiteX Quevvy
+                <i className="fas fa-rocket" /> Quevvy Platform
               </span>
               <h2 style={{ fontSize: "clamp(1.7rem, 4vw, 2.6rem)", fontWeight: 800, lineHeight: 1.2, marginBottom: "1rem" }}>
-                <span className="gradient-text">SiteX Quevvy</span>, lancé fin mars
+                <span className="gradient-text">Quevvy</span>, la plateforme fondatrice
               </h2>
               <p style={{ color: "#C9D6FF", lineHeight: 1.75, fontSize: "1rem", maxWidth: 620 }}>
-                Le tout premier produit de SiteX est déjà lancé : une plateforme de création des sites web, gratuite, illimitée, no-code, et conçue pour permettre de créer un site en quelques minutes.
+                Quevvy est la plateforme mère qui alimente nos solutions : Quevvy est une plateforme SaaS propulsée par l'IA qui aide les particuliers, les entreprises et les organisations à transformer leurs idées en sites web, applications et expériences numériques modernes, plus rapidement que jamais.
               </p>
               <div style={{ display: "flex", gap: "0.9rem", flexWrap: "wrap", marginTop: "1.5rem" }}>
                 <a
-                  href="https://sitex.quevvy.com"
+                  href="https://quevvy.com"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="btn-primary"
                 >
-                  <i className="fas fa-arrow-up-right-from-square" /> Visiter SiteX
+                  <i className="fas fa-arrow-up-right-from-square" /> Découvrir Quevvy
                 </a>
               </div>
             </div>
@@ -234,8 +233,8 @@ export default function Home() {
               padding: "1.6rem",
             }}>
               {[
-                { icon: "fas fa-globe", label: "Site web", value: "sitex.quevvy.com", href: "https://sitex.quevvy.com" },
-                { icon: "fas fa-envelope", label: "Email", value: "sitex@quevvy.com", href: "mailto:sitex@quevvy.com" },
+                { icon: "fas fa-globe", label: "Site web", value: "quevvy.com", href: "https://quevvy.com" },
+                { icon: "fas fa-envelope", label: "Email", value: "info@quevvy.com", href: "mailto:info@quevvy.com" },
                 { icon: "fas fa-wand-magic-sparkles", label: "Modèle", value: "No-code en quelques minutes" },
                 { icon: "fas fa-infinity", label: "Offre", value: "Gratuit et illimité" },
               ].map((item) => (
@@ -345,8 +344,8 @@ export default function Home() {
         <Footer />
 
         <p style={{ textAlign: "center", marginTop: "2rem", fontSize: "0.78rem", color: "#4B5563" }}>
-          Quevvy <strong>v^1.0.0 LTS</strong> — L'avenir des invitations est numérique &amp; sécurisé<br />
-          © 2026 Quevvy by Quevvy Company
+          QuevvyTickets <strong>v^1.0 LTS</strong> — L'avenir des invitations est numérique &amp; sécurisé<br />
+          © 2026 QuevvyTickets by Quevvy Company
         </p>
       </div>
     </>

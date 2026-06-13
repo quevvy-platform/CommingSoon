@@ -80,13 +80,6 @@ const Header: React.FC = () => {
           font-weight: 800;
           letter-spacing: -0.02em;
           text-decoration: none;
-          color: #F0F3FA;
-        }
-        .logo img {
-          height: 50px;
-          width: auto;
-        }
-        .logo span {
           background: linear-gradient(135deg, #C0F2B6, #6EE7B3);
           -webkit-background-clip: text;
           background-clip: text;
@@ -175,13 +168,12 @@ const Header: React.FC = () => {
         }
         @media (max-width: 480px) {
           .logo { font-size: 1.5rem; }
-          .logo img { height: 40px; }
         }
       `}</style>
       <header className={`header ${scrolled ? 'scrolled' : ''}`}>
         <div className="nav-container">
 <Link to="/" className="logo ripple" onClick={addRipple}>
-            <img src="/img/general-logo.png" alt="Quevvy" />
+            QuevvyTickets
           </Link>
 
           <nav className="nav-links">

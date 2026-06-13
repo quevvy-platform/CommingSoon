@@ -14,7 +14,7 @@ export function PageLoader() {
       <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 18 }}>
         <div className="loader-ring" />
         <p style={{ fontSize: 13, fontWeight: 500, color: "#8896B3", letterSpacing: "1.5px", animation: "fadePulse 1.5s ease-in-out infinite" }}>
-          QUEVVY PLATFORM
+          QUEVVYTICKETS
         </p>
       </div>
     </div>
@@ -169,10 +169,10 @@ export function Footer() {
           <div>
             <img src="/img/favicon.png" alt="Logo of Quevvy" style={{ width: 21, height: 21, marginBottom: "-3px" }} />
           </div>
-          <span style={{ fontWeight: 800, fontSize: "1.2rem", background: "linear-gradient(135deg, #C0F2B6, #6EE7B3)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>Quevvy</span>
+          <span style={{ fontWeight: 800, fontSize: "1.2rem", background: "linear-gradient(135deg, #C0F2B6, #6EE7B3)", WebkitBackgroundClip: "text", backgroundClip: "text", color: "transparent" }}>QuevvyTickets</span>
         </div>
         <p style={{ color: "#8896B3", fontSize: "0.88rem", lineHeight: 1.7 }}>
-          L'avenir des invitations numériques sécurisées. <br />
+          Digitalisation des Événements avec QuevvyTickets<br />
           <span style={{ color: "rgba(110,231,179,0.7)", fontSize: "0.8rem" }}>— Coming Soon —</span>
         </p>
         <div style={{ display: "flex", gap: "0.8rem", marginTop: "1.2rem" }}>
