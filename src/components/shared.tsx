@@ -204,7 +204,6 @@ export function Footer() {
         {[
           { href: "/", label: "Accueil" },
           { href: "/donate", label: "Faire un don" },
-          { href: "/donors", label: "Nos donateurs" },
           { href: "https://partner.quevvy.com", label: "Partenaires", external: true },
         ].map(l => (
           <a key={l.href} href={l.href} target={l.external ? "_blank" : undefined} rel={l.external ? "noopener noreferrer" : undefined}

@@ -48,7 +48,6 @@ src/
 - ✅ **Page 500** avec bouton Réessayer + signalement par email
 - ✅ **Footer** complet avec liens sociaux
 - ✅ Mentions **Coming Soon** dans les sections pertinentes
-- ✅ Liens vers `/donate`, `/donors`, `https://partner.quevvy.com`
 
 ## Intégration Next.js (recommandé)
 
@@ -61,7 +60,6 @@ app/
 ├── layout.tsx          ← import global CSS + google fonts
 ├── page.tsx            → export { default } from "@/pages/Home"
 ├── donate/page.tsx     → export { default } from "@/pages/Donate"
-├── donors/page.tsx     → export { default } from "@/pages/Donors"
 ├── not-found.tsx       → export { NotFound as default } from "@/pages/ErrorPages"
 └── error.tsx           → export { ServerError as default } from "@/pages/ErrorPages"
 ```

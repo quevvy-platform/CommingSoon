@@ -329,9 +329,6 @@ export default function Home() {
             <a href="/donate" className="btn-primary">
               <i className="fas fa-heart" /> Faire un don
             </a>
-            <a href="/donors" className="btn-secondary">
-              <i className="fas fa-users" /> Voir les donateurs
-            </a>
             <a href="https://partner.quevvy.com" target="_blank" rel="noopener noreferrer" className="btn-secondary">
               <i className="fas fa-handshake" /> Devenir partenaire
             </a>
